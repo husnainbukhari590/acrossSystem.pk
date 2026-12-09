@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Editorial palette — solid fills only. Gradients are banned (scripts/check-no-gradients.sh). */
+@theme {
+  --color-background: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-ink: #0a0a0a;
+  --color-hairline: #e5e5e5;
+  --color-sale: #dc2626;
+  --color-muted: #6b6b6b; /* secondary text, 5.3:1 on white */
+  --color-good: #006c10; /* positive deltas (text) — 6.6:1 on white */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-ink);
+}
+
+/* Visible keyboard focus everywhere, solid ring.
+   This rule is outside any cascade layer, so it beats Tailwind's (layered) utilities — a plain `outline-none`
+   does nothing. The one place we opt out is a container focused from script (tabindex="-1", to move users to
+   new content): it isn't a control, so a ring around the whole region is noise. Use the important form there
+   (`outline-none!`), which does win. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

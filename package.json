@@ -1,0 +1,62 @@
+{
+  "name": "across-system-pk",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint:gradients": "bash scripts/check-no-gradients.sh",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate",
+    "db:seed": "prisma db seed",
+    "verify:inventory": "tsx scripts/verify-inventory.ts",
+    "verify:time-range": "tsx scripts/verify-time-range.ts",
+    "verify:product-csv": "tsx scripts/verify-product-csv.ts",
+    "verify:product-form": "tsx scripts/verify-product-form.ts",
+    "verify:products": "tsx scripts/verify-products.ts",
+    "verify:purchase-form": "tsx scripts/verify-purchase-form.ts",
+    "verify:purchases": "tsx scripts/verify-purchases.ts",
+    "verify:order-form": "tsx scripts/verify-order-form.ts",
+    "verify:orders": "tsx scripts/verify-orders.ts",
+    "verify": "npm run verify:time-range && npm run verify:product-csv && npm run verify:product-form && npm run verify:purchase-form && npm run verify:order-form && npm run verify:inventory && npm run verify:products && npm run verify:purchases && npm run verify:orders"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-tabs": "^1.2.4",
+    "@tanstack/react-table": "^8.21.3",
+    "class-variance-authority": "^0.7.1",
+    "cloudinary": "^2.11.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.43.0",
+    "lucide-react": "^0.577.0",
+    "next": "^15.5.29",
+    "next-cloudinary": "^6.19.3",
+    "papaparse": "^5.7.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^3.11.3",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.0.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "prisma": "^6.19.3",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
